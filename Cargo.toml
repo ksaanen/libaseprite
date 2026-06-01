@@ -1,0 +1,10 @@
+[package]
+name = "libaseprite"
+description = "Aseprite file format parser"
+version = "0.0.1"
+edition = "2024"
+license-file = "LICENSE"
+repository = "https://github.com/ksaanen/libqr"
+
+
+[dependencies]
