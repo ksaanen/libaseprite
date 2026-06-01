@@ -114,6 +114,36 @@ fn parse_chunk<R: Read + Seek>(
 })
 }
 
+fn parse_external_files<R: Read>(
+    reader: &mut R,
+) -> Result<ExternalFilesChunk, ParseError> {
+    let count = u32::read_le(reader)?;
+
+    let mut reserved = [0u8; 8];
+    reader.read_exact(&mut reserved)?;
+
+    let mut entries = Vec::new();
+
+    for _ in 0..count {
+        let id = u32::read_le(reader)?;
+
+        let file_type = u8::read_le(reader)?;
+
+        let mut reserved = [0u8; 7];
+        reader.read_exact(&mut reserved)?;
+
+        let path = read_string(reader)?;
+
+        entries.push(ExternalFile {
+            id,
+            file_type,
+            path,
+        });
+    }
+
+    Ok(ExternalFilesChunk { entries })
+}
+
 fn parse_cel_chunk<R: Read>(
     reader: &mut R,
 ) -> Result<CelChunk, ParseError> {
